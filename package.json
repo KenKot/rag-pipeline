@@ -1,0 +1,28 @@
+{
+  "name": "rag-pipeline",
+  "version": "1.0.0",
+  "description": "rag pipeline",
+  "main": "src/indexing.ts",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KenKot/rag-pipeline.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/KenKot/rag-pipeline/issues"
+  },
+  "homepage": "https://github.com/KenKot/rag-pipeline#readme",
+  "dependencies": {
+    "@qdrant/js-client-rest": "^1.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
