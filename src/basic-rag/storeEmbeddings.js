@@ -10,19 +10,22 @@ if (existsSync(envFile)) {
 
 import { QdrantClient } from "@qdrant/js-client-rest";
 
-const qdrantHost = process.env.QDRANT_HOST?.trim();
-if (!qdrantHost) {
-  throw new Error(
-    "Set QDRANT_HOST in .env or the environment to your Qdrant server URL."
-  );
-}
-
-const client = new QdrantClient({
-  url: qdrantHost,
-  apiKey: process.env.QDRANT_API_KEY,
-});
-
 export async function storeEmbeddings(filePath, chunks, embeddings) {
+  const qdrantHost = process.env.QDRANT_HOST?.trim();
+  if (!qdrantHost) {
+    throw new Error(
+      "Set QDRANT_HOST in .env or the environment to your Qdrant server URL."
+    );
+  }
+
+  const client = new QdrantClient({
+    url: qdrantHost,
+    apiKey: process.env.QDRANT_API_KEY,
+  });
+
+  if (chunks.length !== embeddings.length) {
+    throw new Error("Each chunk must have a matching embedding.");
+  }
   const { exists } = await client.collectionExists("people");
   if (!exists) {
     await client.createCollection("people", {

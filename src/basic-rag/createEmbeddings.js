@@ -1,9 +1,11 @@
 import OpenAI from "openai";
 import "dotenv/config";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
 export async function createEmbeddings(chunks) {
+  if (!process.env.OPENAI_API_KEY?.trim()) {
+    throw new Error("Set OPENAI_API_KEY in .env or the environment.");
+  }
+  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
   const embeddings = await openai.embeddings.create({
     model: "text-embedding-3-small",
     input: chunks,
@@ -13,13 +15,3 @@ export async function createEmbeddings(chunks) {
   return embeddings.data.map((item) => item.embedding);
 }
 
-// export async function createEmbeddings(chunks) {
-//   const embeddings = await openai.embeddings.create({
-//     model: EMBEDDING_MODEL_NAME,
-//     input: chunks,
-//     dimensions: VECTOR_DIMENSION,
-//     encoding_format: "float",
-//   });
-
-//   return embeddings.data.map((item) => item.embedding);
-// }
