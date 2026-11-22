@@ -1,4 +1,6 @@
-import { readFile } from "node:fs/promises";
+import { loadDocuments } from "./loadDocuments.js";
 
-const data = await readFile("./src/docs/sam.txt", "utf8");
+const filePath = "./src/docs/sam.txt";
+
+const data = await loadDocuments(filePath);
 console.log(data);
