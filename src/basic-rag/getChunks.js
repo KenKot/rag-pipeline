@@ -27,5 +27,5 @@ export async function getChunks(embedding) {
     limit: 3, // top 3 relevant chunks
   });
 
-  return results;
+  return results.points;
 }
