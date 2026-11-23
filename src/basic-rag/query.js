@@ -22,3 +22,5 @@ File: ./src/docs/sam.txt - Paragraph 4 - 'At eight, Altman received his first co
 */
 
 const response = await generateResponse(query, context); // the above is sent to LLM
+
+console.log(response);
