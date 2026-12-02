@@ -3,7 +3,7 @@ import { getChunks } from "./getChunks.js";
 import { buildContext } from "./buildContext.js";
 import { generateResponse } from "./getResponse.js";
 
-const query = "Where was Sam born?";
+const query = "Where was Dario born?";
 
 const [embedding] = await createEmbeddings([query]);
 
