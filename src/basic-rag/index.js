@@ -3,13 +3,9 @@ import { chunkDocument } from "./chunkDocument.js";
 import { createEmbeddings } from "./createEmbeddings.js";
 import { storeEmbeddings } from "./storeEmbeddings.js";
 
-const filePaths = [
-  "./src/docs/sam.txt",
-  "./src/docs/dario.txt",
-  "./src/docs/musk.txt",
-];
+import { DOCUMENT_PATHS } from "./config.js";
 
-for (const filePath of filePaths) {
+for (const filePath of DOCUMENT_PATHS) {
   try {
     const data = await loadDocuments(filePath);
     const chunks = chunkDocument(data);
